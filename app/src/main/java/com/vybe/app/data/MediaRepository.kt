@@ -54,7 +54,7 @@ class MediaRepository(private val ctx: Context) {
                     )
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             // permission revoked or provider error: return what we have
         }
         return out
