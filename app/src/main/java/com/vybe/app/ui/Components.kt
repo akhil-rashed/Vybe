@@ -57,7 +57,7 @@ suspend fun loadArt(ctx: Context, s: Song, px: Int): Bitmap? = withContext(Dispa
     val bm: Bitmap? = try {
         if (Build.VERSION.SDK_INT >= 29) ctx.contentResolver.loadThumbnail(s.uri, Size(px, px), null)
         else ctx.contentResolver.openInputStream(s.artUri)?.use { BitmapFactory.decodeStream(it) }
-    } catch (_: Throwable) {
+    } catch (e: Throwable) {
         null
     }
     if (bm != null) artCache.put(key, bm) else artMissing.add(key)

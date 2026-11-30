@@ -141,7 +141,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 sync(c)
                 refreshQueue(c)
                 restoreIfNeeded()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
             }
         }, ContextCompat.getMainExecutor(app))
 
