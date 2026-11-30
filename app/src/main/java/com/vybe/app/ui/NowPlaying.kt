@@ -64,7 +64,7 @@ fun VybeNavBar(vm: MainViewModel) {
         items.forEachIndexed { i, (label, icon) ->
             NavigationBarItem(
                 selected = vm.tab == i,
-                onClick = { vm.detail = null; vm.setTab(i) },
+                onClick = { vm.detail = null; vm.selectTab(i) },
                 icon = { Icon(icon, label) },
                 label = { Text(label, fontSize = 11.sp) },
                 colors = NavigationBarItemDefaults.colors(

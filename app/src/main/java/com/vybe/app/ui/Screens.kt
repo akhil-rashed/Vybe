@@ -223,7 +223,7 @@ fun LibraryScreen(vm: MainViewModel) {
         ) {
             tabs.forEachIndexed { i, t ->
                 Tab(
-                    selected = vm.libTab == i, onClick = { vm.setLibTab(i) },
+                    selected = vm.libTab == i, onClick = { vm.selectLibTab(i) },
                     selectedContentColor = Brand.Lime, unselectedContentColor = Brand.Muted,
                     text = { Text(t, fontWeight = if (vm.libTab == i) FontWeight.SemiBold else FontWeight.Normal) }
                 )
@@ -413,9 +413,9 @@ fun SettingsScreen(vm: MainViewModel) {
     LazyColumn(Modifier.fillMaxSize()) {
         item { ScreenTitle("Settings") }
         item {
-            SettingRow("AMOLED black", "Pure black background to save battery on OLED screens", { vm.setAmoled(!vm.amoled) }) {
+            SettingRow("AMOLED black", "Pure black background to save battery on OLED screens", { vm.applyAmoled(!vm.amoled) }) {
                 Switch(
-                    checked = vm.amoled, onCheckedChange = { vm.setAmoled(it) },
+                    checked = vm.amoled, onCheckedChange = { vm.applyAmoled(it) },
                     colors = SwitchDefaults.colors(checkedTrackColor = Brand.Lime, checkedThumbColor = Brand.Bg)
                 )
             }
@@ -465,7 +465,7 @@ fun SpeedDialog(vm: MainViewModel) {
             Column {
                 listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f).forEach { v ->
                     Row(
-                        Modifier.fillMaxWidth().clickable { vm.setSpeed(v); vm.showSpeed = false }.padding(vertical = 12.dp),
+                        Modifier.fillMaxWidth().clickable { vm.changeSpeed(v); vm.showSpeed = false }.padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text("${v}x", color = if (v == vm.speed) Brand.Lime else Brand.Mint, fontSize = 16.sp, modifier = Modifier.weight(1f))

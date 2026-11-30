@@ -246,9 +246,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    fun setTab(i: Int) { tab = i; Prefs.lastTab = i }
-    fun setLibTab(i: Int) { libTab = i; Prefs.libTab = i }
-    fun setAmoled(v: Boolean) { amoled = v; Prefs.amoled = v }
+    fun selectTab(i: Int) { tab = i; Prefs.lastTab = i }
+    fun selectLibTab(i: Int) { libTab = i; Prefs.libTab = i }
+    fun applyAmoled(v: Boolean) { amoled = v; Prefs.amoled = v }
 
     // ---------- player sync ----------
     private fun sync(p: Player) {
@@ -372,7 +372,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         Prefs.repeat = n
     }
 
-    fun setSpeed(v: Float) {
+    fun changeSpeed(v: Float) {
         controller?.setPlaybackSpeed(v)
         speed = v
         Prefs.speed = v
