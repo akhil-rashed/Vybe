@@ -1,6 +1,6 @@
 name: Build Vybe debug APK
 
-# Manual only — no automatic run on push.
+# Manual only - no automatic run on push.
 on:
   workflow_dispatch:
 
@@ -26,7 +26,8 @@ jobs:
       - name: Show compile errors
         if: failure()
         shell: bash
-        run: grep -E "^e: |error:" build.log | head -50 || true
+        run: |
+          grep -E '^e: |error:' build.log | head -50 || true
 
       - uses: actions/upload-artifact@v4
         with:
