@@ -72,9 +72,9 @@ object Fx {
     }
 
     fun release() {
-        try { eq?.release() } catch (_: Throwable) {}
-        try { bass?.release() } catch (_: Throwable) {}
-        try { loud?.release() } catch (_: Throwable) {}
+        try { eq?.release() } catch (e: Throwable) {}
+        try { bass?.release() } catch (e: Throwable) {}
+        try { loud?.release() } catch (e: Throwable) {}
         eq = null; bass = null; loud = null
         attached = false
     }
@@ -91,19 +91,19 @@ object Fx {
                 }
                 e.setEnabled(eqEnabled)
             }
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) {}
         try {
             bass?.let { b ->
                 if (b.strengthSupported) b.setStrength(bassStrength.coerceIn(0, 1000).toShort())
                 b.setEnabled(bassEnabled)
             }
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) {}
         try {
             loud?.let { l ->
                 l.setTargetGain(gainMb.coerceIn(0, MAX_GAIN_MB))
                 l.setEnabled(gainEnabled && gainMb > 0)
             }
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) {}
     }
 
     fun applyPreset(name: String) {
