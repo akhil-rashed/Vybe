@@ -11,22 +11,31 @@ class MediaRepository(private val ctx: Context) {
     /** Reads audio from MediaStore only — restricted/inaccessible folders are never touched. */
     fun load(): List<Song> {
         val out = ArrayList<Song>()
-        val A = MediaStore.Audio.Media
         val proj = arrayOf(
-            A._ID, A.TITLE, A.ARTIST, A.ALBUM, A.ALBUM_ID, A.DURATION, A.DATE_ADDED, A.DATA, A.SIZE
+            MediaStore.Audio.Media._ID,
+            MediaStore.Audio.Media.TITLE,
+            MediaStore.Audio.Media.ARTIST,
+            MediaStore.Audio.Media.ALBUM,
+            MediaStore.Audio.Media.ALBUM_ID,
+            MediaStore.Audio.Media.DURATION,
+            MediaStore.Audio.Media.DATE_ADDED,
+            MediaStore.Audio.Media.DATA,
+            MediaStore.Audio.Media.SIZE
         )
-        val sel = "${A.IS_MUSIC} != 0 AND ${A.DURATION} >= 10000"
+        val sel = "${MediaStore.Audio.Media.IS_MUSIC} != 0 AND ${MediaStore.Audio.Media.DURATION} >= 10000"
         try {
-            ctx.contentResolver.query(A.EXTERNAL_CONTENT_URI, proj, sel, null, null)?.use { c ->
-                val iId = c.getColumnIndexOrThrow(A._ID)
-                val iTitle = c.getColumnIndexOrThrow(A.TITLE)
-                val iArtist = c.getColumnIndexOrThrow(A.ARTIST)
-                val iAlbum = c.getColumnIndexOrThrow(A.ALBUM)
-                val iAlbumId = c.getColumnIndexOrThrow(A.ALBUM_ID)
-                val iDur = c.getColumnIndexOrThrow(A.DURATION)
-                val iAdded = c.getColumnIndexOrThrow(A.DATE_ADDED)
-                val iData = c.getColumnIndexOrThrow(A.DATA)
-                val iSize = c.getColumnIndexOrThrow(A.SIZE)
+            ctx.contentResolver.query(
+                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, proj, sel, null, null
+            )?.use { c ->
+                val iId = c.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
+                val iTitle = c.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
+                val iArtist = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
+                val iAlbum = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
+                val iAlbumId = c.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
+                val iDur = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+                val iAdded = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
+                val iData = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
+                val iSize = c.getColumnIndexOrThrow(MediaStore.Audio.Media.SIZE)
                 while (c.moveToNext()) {
                     val path = c.getString(iData) ?: ""
                     val fileName = path.substringAfterLast('/').substringBeforeLast('.')
